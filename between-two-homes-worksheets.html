@@ -28,7 +28,7 @@
     .worksheet-symbol { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--cream); color: var(--deep); font-size: 1.6rem; margin-bottom: 22px; }
     .worksheet-card h3 { font-size: 1.5rem; color: var(--deep); margin-bottom: 14px; }
     .worksheet-card p { min-height: 82px; }
-    .worksheet-status { display: inline-block; margin-top: 6px; padding: 10px 15px; border: 1px solid var(--line); background: var(--paper); border-radius: 5px; color: var(--muted); font-size: .85rem; font-weight: 600; }
+    .worksheet-download { display:inline-block; margin-top:6px; padding:12px 18px; background:var(--sage); color:white; text-decoration:none; border-radius:5px; font-size:.88rem; font-weight:700; } .worksheet-download:hover { background:var(--deep); } .worksheet-download[hidden] { display:none; } .worksheet-status { display: inline-block; margin-top: 6px; padding: 10px 15px; border: 1px solid var(--line); background: var(--paper); border-radius: 5px; color: var(--muted); font-size: .85rem; font-weight: 600; }
     .worksheet-help { max-width: 760px; margin: 42px auto 0; padding: 25px 30px; border-left: 3px solid var(--sage); background: var(--cream); }
     .worksheet-help h3 { font-size: 1.25rem; margin-bottom: 9px; }
     .worksheet-help p { margin: 0; }
@@ -66,13 +66,13 @@
             <div class="worksheet-symbol" aria-hidden="true">✎</div>
             <h3>Printable Worksheets</h3>
             <p>Print the pages you need and write your responses by hand. You can print fresh copies whenever you'd like to revisit an exercise.</p>
-            <span class="worksheet-status">PDF download coming soon</span>
+            <a class="worksheet-download" data-pdf-download href="downloads/Between_Two_Homes_Printable_Worksheets.pdf" download hidden>Download printable PDF</a><span class="worksheet-status" data-pdf-pending>PDF download coming soon</span>
           </article>
           <article class="worksheet-card">
             <div class="worksheet-symbol" aria-hidden="true">▤</div>
             <h3>Digitally Fillable Worksheets</h3>
             <p>Enter your answers in form fields, select checkboxes, and save your progress. For the best experience, download and open the PDF in a compatible PDF reader.</p>
-            <span class="worksheet-status">Fillable PDF download coming soon</span>
+            <a class="worksheet-download" data-pdf-download href="downloads/Between_Two_Homes_Fillable_Worksheets_Ready.pdf" download hidden>Download fillable PDF</a><span class="worksheet-status" data-pdf-pending>Fillable PDF download coming soon</span>
           </article>
         </div>
         <aside class="worksheet-help" aria-label="Using your worksheets">
@@ -91,5 +91,18 @@
     <div class="copyright">© 2026 Rylami. All rights reserved. <span>Thoughtful guidance. Created for real life.</span></div>
   </footer>
   <script src="script.js"></script>
+  <script>
+    // Only show download links once the corresponding PDF is on the website.
+    document.querySelectorAll("[data-pdf-download]").forEach(async function(link) {
+      try {
+        const response = await fetch(link.getAttribute("href"), { method: "HEAD", cache: "no-store" });
+        if (response.ok && /application\/pdf/i.test(response.headers.get("content-type") || "")) {
+          link.hidden = false;
+          const notice = link.parentElement.querySelector("[data-pdf-pending]");
+          if (notice) notice.hidden = true;
+        }
+      } catch (error) { /* Keep the coming-soon notice when unavailable. */ }
+    });
+  </script>
 </body>
 </html>
